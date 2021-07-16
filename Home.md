@@ -24,3 +24,7 @@ Targa image container.
 An old audio format from Apple, which supports decompression.
 ## [[AIFF|http://www-mmsp.ece.mcgill.ca/Documents/AudioFormats/AIFF/Docs/AIFF-1.3.pdf]]
 An old audio format from Apple.
+
+# Sources
+* [[Xentax | http://wiki.xentax.com/index.php/Dawn_Of_War_SGA]]
+* [[Scratchpad | https://scratchpad.fandom.com/wiki/Relic_Chunky_files]]
