@@ -28,3 +28,4 @@ An old audio format from Apple.
 # Sources
 * [[Xentax | http://wiki.xentax.com/index.php/Dawn_Of_War_SGA]]
 * [[Scratchpad | https://scratchpad.fandom.com/wiki/Relic_Chunky_files]]
+* [[Relic Audio Tool | https://www.moddb.com/mods/ultimate-apocalypse-mod/tutorials/extracting-the-music-from-dawn-of-war-mods]]
