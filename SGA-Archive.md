@@ -39,20 +39,6 @@ Frankly, I don't know why this is here, I assume it's required by the game engin
 | 128 | 137 | 10 | ??? | ??? | Bytes | |
 
 
-# Description Layout
-Descriptions begin @ 180 + Desc_Off.
-
-To get the nth description, seek to (180 + Desc_Off + n * 138).
-
-Frankly, I don't know why this is here, I assume it's required by the game engine.
-
-| Start | Stop | Size (bytes) | Name | Expected Value | Type | Notes |
-| ---:  | ---: | ---:         | :--- | :---           | :--- | :--- |
-| 0 | 63 | 64 | Category? | N\A | String (ascii) | I thought that maybe this would describe the description, like a category, but I haven't looked into it enough to say for sure. |
-| 64 | 127 | 64 | Name | N\A | String (ascii) | |
-| 128 | 137 | 10 | ??? | ??? | Bytes | |
-
-
 # Folder Header Layout
 Descriptions begin @ 180 + Fold_Off.
 
