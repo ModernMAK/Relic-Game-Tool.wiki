@@ -8,7 +8,7 @@ A File Format for Game Assets.
 | 16 | 19 | 4 | Major Version? | '1' | UInt32 | An assumption, have yet to check if it's always 1. It may also not be the Major Version, but it would make sense to have a version field somewhere. |
 | 20 | 23 | 4 | Minor Version? | '1' | UInt32 | I personally don't think this is a 'Minor' Version, unless its the version of the 'WHM'/'RSH'/etc writer. |
 
-For more information, see [Reading Chunks](#Reading-Chunks) and [[Formats|Relic Chunky Formats]].
+For more information, see [Reading Chunks](#Reading-Chunks) and [[Relic Chunky Formats]].
 
 # Chunk
 | Start | Stop | Size (bytes) | Name | Expected Value | Type | Notes |
@@ -24,7 +24,7 @@ For more information, see [Reading Chunks](#Reading-Chunks) and [[Formats|Relic 
 ## Data Chunks
 Type is 'DATA'
 
-Data chunks can be read as is. For more specific info, see [[Data Formats|Relic Chunky Data Formats]].
+Data chunks can be read as is. For more specific info, see [[Relic Chunky Data Formats]].
 
 ## Folder Chunks 
 Type is 'FOLD'
