@@ -8,6 +8,8 @@ A File Format for Game Assets.
 | 16 | 19 | 4 | Major Version? | '1' | UInt32 | An assumption, have yet to check if it's always 1. It may also not be the Major Version, but it would make sense to have a version field somewhere. |
 | 20 | 23 | 4 | Minor Version? | '1' | UInt32 | I personally don't think this is a 'Minor' Version, unless its the version of the 'WHM'/'RSH'/etc writer. |
 
+For more information, see [Reading Chunks](#Reading-Chunks) and [[Formats|Relic Chunky Formats]].
+
 # Chunk
 | Start | Stop | Size (bytes) | Name | Expected Value | Type | Notes |
 | ---:  | ---: | ---:         | :--- | :---           | :--- | :--- |
@@ -22,9 +24,24 @@ A File Format for Game Assets.
 ## Data Chunks
 Type is 'DATA'
 
-Data chunks can be read as is
+Data chunks can be read as is. For more specific info, see [[Data Formats|Relic Chunky Data Formats]].
 
 ## Folder Chunks 
 Type is 'FOLD'
 
 Folder chunks 'Data' contains additional Chunks.
+
+See [Reading Chunks](#Reading-Chunks) for more information.
+
+
+# Reading Chunks
+Regardless of whether it is the root Relic Chunky or a Folder Chunk; chunks are read in the same way.
+
+Read in a chunk one at a time, until no more bytes are available.
+
+If there are excess bytes OR missing bytes, than one of the following may have occurred:
+1) The file is not a valid chunky. (Most likely)
+2) A read failure occurred. (I won't rule this out since Python was not built for structured data, meaning I have to do it manually.)
+3) This format is wrong. (I doubt it seeing as how I've gotten pretty far with it, but still possible.)
+
+One final thought for reading in Chunks. There is NOT a special 'Terminal' Chunk, excess 0 bytes should be considered a read failure, or signs of an invalid chunky.
