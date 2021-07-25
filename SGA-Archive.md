@@ -5,11 +5,11 @@ The container for most-all Dawn Of War assets.
 | Start | Stop | Size (bytes) | Name | Expected Value | Type | Notes |
 | ---:  | ---: | ---:         | :--- | :---           | :--- | :--- |
 | 0 | 7 | 8 | Magic Word | '_ARCHIVE' | String (ascii)  | |
-| 8 | 11 | 4 | Version | '1' | UInt32 | Admittedly, I haven't done an explicit test to check if it's always 1, but I'm pretty sure it's always 1.|
+| 8 | 11 | 4 | Version | '2' | UInt32 | All DOW I archives use Version '2' (Tested using Steam's SoulStorm installation)|
 | 12 | 27 | 16 | ??? | ??? | Bytes | I suspect this is a block of 4 Int32s but I don't know what they mean. |
 | 28 | 155 | 128 | Name | N\A | String (utf-16-le) | This means the archive's name is limited to 64 characters. |
 | 156 | 171 | 16 | ??? | ???| Bytes | I assume this is another block of 4 Int32s. |
-| 172 | 175 | 4 | Data Block Relative Position | '24' | UInt32 | Personally, I feel like this is supposed to be a 'Sub-Header Size' to allow the it to be re to be read in, but the descriptor layout seems to be static, so ??? |
+| 172 | 175 | 4 | Data Block Relative Position | '24' | UInt32 | Personally, I feel like this is supposed to be a 'Sub-Header Size' to allow the Sub Header to be read in, but the descriptor layout seems to be static, so ???. Could also be a 'checksum' of sorts; if the Relative and Absolute don't match then the archive shouldn't be valid? |
 | 175 | 179 | 4 | Data Block Absolute Position | '204' | UInt32 | For brevity 'Data_Pos' |
 
 # Sub-Header Layout
@@ -89,3 +89,5 @@ You cannot seek to a File Data entry, you must use a File's Data_RelOff value.
 | ---:  | ---: | ---:         | :--- | :---           | :--- | :--- |
 | 0 | N\A | File's Compressed Size | Data | N\A | bytes | |
 
+## Alternative Sources
+[[http://wiki.xentax.com/index.php/Dawn_Of_War_SGA|Xentax]]
