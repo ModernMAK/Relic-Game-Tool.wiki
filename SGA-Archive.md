@@ -90,4 +90,4 @@ You cannot seek to a File Data entry, you must use a File's Data_RelOff value.
 | 0 | N\A | File's Compressed Size | Data | N\A | bytes | |
 
 ## Alternative Sources
-[[http://wiki.xentax.com/index.php/Dawn_Of_War_SGA|Xentax]]
+[[Xentax|http://wiki.xentax.com/index.php/Dawn_Of_War_SGA]]
