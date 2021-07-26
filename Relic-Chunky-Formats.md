@@ -1,56 +1,11 @@
-This page is for they types of Relic Chunky files. For information on the types of Relic Chunky's Data Chunks, see [[Relic Chunky Data Formats]]
+This page is for they types of Relic Chunky files. For information on the types of Relic Chunky's Chunks, see [[Relic Chunky Chunk Formats]]
 
+# [[SGB Chunky]]
+A game map file.
 
-# SGB
-* SCEN
-  * WHMD
-  * WSTC
-  * SMEG
-    * ENTL
-      * ENTY (List)
-        * ENTI
-        * EBED
-        * SEBD
-    * PLLS 
-      * PLYR (List)
-        * INFO
-        * EGRP
-        * SGRP  
-    * SCAR 
-      * GMGR
-        * EGMP
-          * ESGP
-            * EGPI
-            * EGRP
-          * EMSZ 
-      * NAM
-        * DATA
-        * ANMS
-          * ANIM
-            * TYPE
-            * CANM
-              * PANM
-                * DATA
-                * PATH
-                  * FSPL
-                  * GSPL
-                  * SSPL
-                  * PSPL
-                  * DATA
-                * BASE
-                  * DATA
-      * SGMP
-        * SMSZ
-      * SMKR
-        * SMKI
-        * SMKF (List)
-          * SMKD
-      * ZNMG
-        * ZNMI
-    * SBPT
-    * EBPT
-  * MECF
-    * EINF
+# [[WHM Chunky]]
+A game model file.
+
 # SGM
 * TXTR
   * INFO
