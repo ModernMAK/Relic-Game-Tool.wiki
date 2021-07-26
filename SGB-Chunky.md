@@ -1,0 +1,50 @@
+# Layout
+* SCEN
+  * WHMD
+  * WSTC
+  * SMEG
+    * ENTL
+      * ENTY (List)
+        * ENTI
+        * EBED
+        * SEBD
+    * PLLS 
+      * PLYR (List)
+        * INFO
+        * EGRP
+        * SGRP  
+    * SCAR 
+      * GMGR
+        * EGMP
+          * ESGP
+            * EGPI
+            * EGRP
+          * EMSZ 
+      * NAM
+        * DATA
+        * ANMS
+          * ANIM
+            * TYPE
+            * CANM
+              * PANM
+                * DATA
+                * PATH
+                  * FSPL
+                  * GSPL
+                  * SSPL
+                  * PSPL
+                  * DATA
+                * BASE
+                  * DATA
+      * SGMP
+        * SMSZ
+      * SMKR
+        * SMKI
+        * SMKF (List)
+          * SMKD
+      * ZNMG
+        * ZNMI
+    * SBPT
+    * EBPT
+  * MECF
+    * EINF
