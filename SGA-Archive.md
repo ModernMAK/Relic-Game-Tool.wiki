@@ -1,16 +1,16 @@
 The container for most-all Dawn Of War assets.
 
-
 # Header Layout
 | Start | Stop | Size (bytes) | Name | Expected Value | Type | Notes |
 | ---:  | ---: | ---:         | :--- | :---           | :--- | :--- |
 | 0 | 7 | 8 | Magic Word | '_ARCHIVE' | String (ascii)  | |
-| 8 | 11 | 4 | Version | '2' | UInt32 | All DOW I archives use Version '2' (Tested using Steam's SoulStorm installation)|
-| 12 | 27 | 16 | ??? | ??? | Bytes | I suspect this is a block of 4 Int32s but I don't know what they mean. |
-| 28 | 155 | 128 | Name | N\A | String (utf-16-le) | This means the archive's name is limited to 64 characters. |
-| 156 | 171 | 16 | ??? | ???| Bytes | I assume this is another block of 4 Int32s. |
-| 172 | 175 | 4 | Data Block Relative Position | '24' | UInt32 | Personally, I feel like this is supposed to be a 'Sub-Header Size' to allow the Sub Header to be read in, but the descriptor layout seems to be static, so ???. Could also be a 'checksum' of sorts; if the Relative and Absolute don't match then the archive shouldn't be valid? |
-| 175 | 179 | 4 | Data Block Absolute Position | '204' | UInt32 | For brevity 'Data_Pos' |
+| 8 | 11 | 4 | Version | '2'/'5' | UInt32 | All DOW I archives use Version '2' (Tested using Steam's SoulStorm installation)<br/>DOW II - Retribution uses '5'.<br/>According to Corsix there are 5.1 and 4.1 versions? Which means this is actually two UInt16's or that 4/5 have an extra Int32 following this value? My money is on the first case. But I don't have a way of confirming |
+| 12 | 27 | 16 | ??? | ??? | Bytes | I suspect this is a block of 4 Int32s but I don't know what they mean. Based on the SGAv4->v5 converter mentioning MD5 hashes. I'm pretty sure that's exactly what these are. |
+| 28 | 155 | 128 | Name | N\A | String (utf-16-le) | This means the archive's name is limited to 64 (2-byte) characters. |
+| 156 | 171 | 16 | ??? | ???| Bytes | I assume this is another block of 4 Int32s. Likely a second MD5 hash. |
+| 172 | 175 | 4 | Data Block Relative Position | N\A | UInt32 | Personally, I feel like this is supposed to be a 'Sub-Header Size' to allow the Sub Header to be read in, but the descriptor layout seems to be static, so ???. Could also be a 'checksum' of sorts; if the Relative and Absolute don't match then the archive shouldn't be valid?<br/> Following a stupid simple test, that wouldn't make sense, as in version 2; this value is always 180 less than the absolute. Meaning it can't represent a size (it would be too much of a coincidence for the size to always be 180 less). But in v5 this value is wildly different, meaning it could be the size? |
+| 176 | 179 | 4 | Data Block Absolute Position | N\A | UInt32 | For brevity 'Data_Pos' |
+
 
 # Sub-Header Layout
 | Start | Stop | Size (bytes) | Name | Expected Value | Type | Notes |
@@ -91,3 +91,4 @@ You cannot seek to a File Data entry, you must use a File's Data_RelOff value.
 
 ## Alternative Sources
 [[Xentax|http://wiki.xentax.com/index.php/Dawn_Of_War_SGA]]
+[[CORSIX SGA v4->v5 Converter|https://www.corsix.org/content/sga4to5]]
