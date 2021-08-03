@@ -24,17 +24,17 @@ According to Corsix ([See Sources](#Alternative-Sources)), these are MD5 hashes.
 ## Version 2.0
 | Start | Stop | Size (bytes) | Name | Expected Value | Type | Notes |
 | ---:  | ---: | ---:         | :--- | :---           | :--- | :--- |
-| 172 | 175 | 4 | Data Block Relative Position | N\A | UInt32 | This value is always 180 less than 'Data_Pos' |
-| 176 | 179 | 4 | Data Block Absolute Position | N\A | UInt32 | For brevity 'Data_Pos' |
+| 172 | 175 | 4 | Table Of Contents Size | N\A | UInt32 | This value is always 180 less than 'Data_Pos' |
+| 176 | 179 | 4 | Data Position | N\A | UInt32 | For brevity 'Data_Pos' |
 
 TOC_Pose is not explicitly defined in v2, but it's always found immediately after the Sub-Header. In other terms; TOC_Pose is always '180'.
 
 ## Version 5.0
 | Start | Stop | Size (bytes) | Name | Expected Value | Type | Notes |
 | ---:  | ---: | ---:         | :--- | :---           | :--- | :--- |
-| 172 | 175 | 4 | ??? | N\A | UInt32 |  |
-| 176 | 179 | 4 | Data Block Absolute Position | N\A | UInt32 | For brevity 'Data_Pos' |
-| 180 | 183 | 4 | Table-Of-Contents Absolute Position | N\A | UInt32 | For brevity 'TOC_Pos' |
+| 172 | 175 | 4 | Table Of Contents Size | N\A | UInt32 |  |
+| 176 | 179 | 4 | Data Position | N\A | UInt32 | For brevity 'Data_Pos' |
+| 180 | 183 | 4 | Table Of Contents Position | N\A | UInt32 | For brevity 'TOC_Pos' |
 | 184 | 187 | 4 | Reserved '1' | '1' | UInt32 | Unknown meaning; always 1 |
 | 188 | 191 | 4 | Reserved '0'? | '-' | UInt32 | Unknown meaning; always 0? Untested. |
 | 192 | 195 | 4 | ??? | N\A | UInt32 | Typically '0x4d41dXXX'; running ID? May be used to invalidate the MD5 hash when changed? Although that's a stretch, since Data would probably be changed as well, and I expect that would certainly change the MD5 hash. |
@@ -64,10 +64,10 @@ This could be described as a 'Root Folder', an 'Access Point', or as I've settle
 | ---:  | ---: | ---:         | :--- | :---           | :--- | :--- |
 | 0 | 63 | 64 | Path | N\A | String (ascii) | I thought that maybe this would describe the description, like a category, but I haven't looked into it enough to say for sure. |
 | 64 | 127 | 64 | Name | N\A | String (ascii) | |
-| 128 | 129 | 2 |  | ??? | Bytes | |
-| 130 | 131 | 2 | ??? | ??? | Bytes | |
-| 132 | 133 | 2 | ??? | ??? | Bytes | |
-| 134 | 135 | 2 | ??? | ??? | Bytes | |
+| 128 | 129 | 2 | First Folder | N\A | UInt16 | |
+| 130 | 131 | 2 | Last Folder | N\A | UInt16 | |
+| 132 | 133 | 2 | First File | N\A | UInt16 | |
+| 134 | 135 | 2 | Last File | N\A | UInt16 | |
 | 136 | 137 | 2 | ??? | ??? | Bytes | |
 
 
