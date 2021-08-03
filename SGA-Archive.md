@@ -4,61 +4,95 @@ The container for most-all Dawn Of War assets.
 | Start | Stop | Size (bytes) | Name | Expected Value | Type | Notes |
 | ---:  | ---: | ---:         | :--- | :---           | :--- | :--- |
 | 0 | 7 | 8 | Magic Word | '_ARCHIVE' | String (ascii)  | |
-| 8 | 11 | 4 | Version | '2'/'5' | UInt32 | All DOW I archives use Version '2' (Tested using Steam's SoulStorm installation)<br/>DOW II - Retribution uses '5'.<br/>According to Corsix there are 5.1 and 4.1 versions? Which means this is actually two UInt16's or that 4/5 have an extra Int32 following this value? My money is on the first case. But I don't have a way of confirming |
-| 12 | 27 | 16 | ??? | ??? | Bytes | I suspect this is a block of 4 Int32s but I don't know what they mean. Based on the SGAv4->v5 converter mentioning MD5 hashes. I'm pretty sure that's exactly what these are. |
-| 28 | 155 | 128 | Name | N\A | String (utf-16-le) | This means the archive's name is limited to 64 (2-byte) characters. |
-| 156 | 171 | 16 | ??? | ???| Bytes | I assume this is another block of 4 Int32s. Likely a second MD5 hash. |
-| 172 | 175 | 4 | Data Block Relative Position | N\A | UInt32 | Personally, I feel like this is supposed to be a 'Sub-Header Size' to allow the Sub Header to be read in, but the descriptor layout seems to be static, so ???. Could also be a 'checksum' of sorts; if the Relative and Absolute don't match then the archive shouldn't be valid?<br/> Following a stupid simple test, that wouldn't make sense, as in version 2; this value is always 180 less than the absolute. Meaning it can't represent a size (it would be too much of a coincidence for the size to always be 180 less). But in v5 this value is wildly different, meaning it could be the size? |
+| 8 | 9 | 2 | Version (Major) | '1/2/3/4/5' | UInt16 | See [Version](#Version) |
+| 10 | 11 | 2 | Version (Minor) | '0/1' | UInt16 | See [Version](#Version) |
+| 12 | 27 | 16 | Checksum? | N\A | MD5 Hash (Bytes) | See [Checksums](#Checksum) |
+| 28 | 155 | 128 | Name | N\A | String (utf-16-le) | Name is limited to 64 (2-byte) characters. |
+| 156 | 171 | 16 | Checksum? | N\A | MD5 Hash (Bytes) | See [Checksums](#Checksum) |
+
+### Version
+Version follows the format X.Y where X is the major version and Y is the minor version.
+| Version | Game(s) |
+| :--- | :--- |
+| 2.0 | Dawn Of War I |
+| 5.0 | Dawn Of War II |
+
+### Checksums
+According to Corsix ([See Sources](#Alternative-Sources)), these are MD5 hashes. Unfortunately for me, this isn't an easy thing to check, since I need to know where the checksum begins, if an Initialization Vector was used (and what it was), and the number of bytes used to calculate the checksum.
+
+# Sub Header Layout
+## Version 2.0
+| Start | Stop | Size (bytes) | Name | Expected Value | Type | Notes |
+| ---:  | ---: | ---:         | :--- | :---           | :--- | :--- |
+| 172 | 175 | 4 | Data Block Relative Position | N\A | UInt32 | This value is always 180 less than 'Data_Pos' |
 | 176 | 179 | 4 | Data Block Absolute Position | N\A | UInt32 | For brevity 'Data_Pos' |
 
+TOC_Pose is not explicitly defined in v2, but it's always found immediately after the Sub-Header. In other terms; TOC_Pose is always '180'.
 
-# Sub-Header Layout
+## Version 5.0
 | Start | Stop | Size (bytes) | Name | Expected Value | Type | Notes |
 | ---:  | ---: | ---:         | :--- | :---           | :--- | :--- |
-| 180 | 181 | 2 | Description Block Offset | N\A | UInt16 | For brevity 'Desc_Off'|
-| 182 | 185 | 4 | Description Count | N\A | UInt32 | |
-| 186 | 187 | 2 | Folder Block Offset | N\A | UInt16 | For brevity 'Fold_Off'|
-| 188 | 191 | 4 | Folder Count | N\A | UInt32 | |
-| 192 | 193 | 2 | File Block Offset | N\A | UInt16 | For brevity 'File_Off'|
-| 194 | 197 | 4 | File Count | N\A | UInt32 | |
-| 198 | 199 | 2 | Name Block Offset | N\A | UInt16 | For brevity 'Name_Off'|
-| 200 | 203 | 4 | Name Count | N\A | UInt32 | |
+| 172 | 175 | 4 | ??? | N\A | UInt32 |  |
+| 176 | 179 | 4 | Data Block Absolute Position | N\A | UInt32 | For brevity 'Data_Pos' |
+| 180 | 183 | 4 | Table-Of-Contents Absolute Position | N\A | UInt32 | For brevity 'TOC_Pos' |
+| 184 | 187 | 4 | Reserved '1' | '1' | UInt32 | Unknown meaning; always 1 |
+| 188 | 191 | 4 | Reserved '0'? | '-' | UInt32 | Unknown meaning; always 0? Untested. |
+| 192 | 195 | 4 | ??? | N\A | UInt32 | Typically '0x4d41dXXX'; running ID? May be used to invalidate the MD5 hash when changed? Although that's a stretch, since Data would probably be changed as well, and I expect that would certainly change the MD5 hash. |
 
 
-# Description Layout
-Descriptions begin @ 180 + Desc_Off.
+# Table-Of-Contents Layout
+| Start | Stop | Size (bytes) | Name | Expected Value | Type | Notes |
+| ---:  | ---: | ---:         | :--- | :---           | :--- | :--- |
+| 0 | 1 | 2 | Virtual Drive Offset | N\A | UInt32 | For brevity 'VDrive_Off'|
+| 2 | 5 | 4 | Virtual Drive Count | N\A | UInt16 | |
+| 6 | 7 | 2 | Folder Offset | N\A | UInt32 | For brevity 'Fold_Off'|
+| 8 | 11 | 4 | Folder Count | N\A | UInt16 | |
+| 10 | 13 | 2 | File Offset | N\A | UInt32 | For brevity 'File_Off'|
+| 14 | 17 | 4 | File Count | N\A | UInt16 | |
+| 16 | 19 | 2 | Name Offset | N\A | UInt32 | For brevity 'Name_Off'|
+| 20 | 23 | 4 | Name Count | N\A | UInt16 | |
 
-To get the nth description, seek to (180 + Desc_Off + n * 138).
 
-Frankly, I don't know why this is here, I assume it's required by the game engine.
+# Virtual Drive Layout
+Virtual Drive begin @ TOC_Pos + VDrive_Off.
+
+To get the nth V-Drive, seek to (TOC_Pos + VDrive_Off + n * 138).
+
+This could be described as a 'Root Folder', an 'Access Point', or as I've settle on; a 'Virtual Drive' (due to their syntax in the path algorithmm; 'V-Drive-path:path-to-file'
 
 | Start | Stop | Size (bytes) | Name | Expected Value | Type | Notes |
 | ---:  | ---: | ---:         | :--- | :---           | :--- | :--- |
-| 0 | 63 | 64 | Category? | N\A | String (ascii) | I thought that maybe this would describe the description, like a category, but I haven't looked into it enough to say for sure. |
+| 0 | 63 | 64 | Path | N\A | String (ascii) | I thought that maybe this would describe the description, like a category, but I haven't looked into it enough to say for sure. |
 | 64 | 127 | 64 | Name | N\A | String (ascii) | |
-| 128 | 137 | 10 | ??? | ??? | Bytes | |
+| 128 | 129 | 2 |  | ??? | Bytes | |
+| 130 | 131 | 2 | ??? | ??? | Bytes | |
+| 132 | 133 | 2 | ??? | ??? | Bytes | |
+| 134 | 135 | 2 | ??? | ??? | Bytes | |
+| 136 | 137 | 2 | ??? | ??? | Bytes | |
 
 
 # Folder Header Layout
-Descriptions begin @ 180 + Fold_Off.
+Descriptions begin @ TOC_Pose + Fold_Off.
 
 To get the nth description, seek to (180 + Fold_Off + n * 18).
 
 | Start | Stop | Size (bytes) | Name | Expected Value | Type | Notes |
 | ---:  | ---: | ---:         | :--- | :---           | :--- | :--- |
-| 0 | 1 | 2 | Name Offset | N\A | UInt16 | The offset relative to the parent Name Offset. <br/>For Brevity; 'Name_RelOff'|
-| 2 | 5 | 4 | Subfolder Start Index | N\A | UInt32 | Inclusive Start |
-| 6 | 9 | 4 | Subfolder Stop Index | N\A | UInt32 | Exclusive Stop |
-| 10 | 13 | 4 | File Start Index | N\A | UInt32 | Inclusive Start|
-| 14 | 17 | 4 | File Stop Index | N\A | UInt32 | Exclusive Stop|
+| 0 | 3 | 4 | Name Offset | N\A | UInt32 | The offset relative to the parent Name Offset. <br/>For Brevity; 'Name_RelOff'|
+| 4 | 5 | 2 | Subfolder Start Index | N\A | UInt16 | Inclusive Start |
+| 6 | 7 | 2 | Subfolder Stop Index | N\A | UInt16 | Exclusive Stop |
+| 8 | 9 | 2 | File Start Index | N\A | UInt16 | Inclusive Start|
+| 10 | 11 | 2 | File Stop Index | N\A | UInt16 | Exclusive Stop|
 
 Because the archive is flattened (all folders and files are in a single array), folders use a range to define their files and subfolders. This REQUIRES folders to be read IN ORDER and remain UNSORTED to avoid invalidating the ranges.
 
 
 # File Header Layout
-Descriptions begin @ 180 + File_Off.
+Descriptions begin @ TOC_Pose + File_Off.
 
-To get the nth description, seek to (180 + File_Off + n * 20).
+
+## Version 2
+To get the nth description, seek to (TOC_Pose + File_Off + n * 20).
 
 | Start | Stop | Size (bytes) | Name | Expected Value | Type | Notes |
 | ---:  | ---: | ---:         | :--- | :---           | :--- | :--- |
@@ -68,10 +102,24 @@ To get the nth description, seek to (180 + File_Off + n * 20).
 | 12 | 15 | 4 | Decompressed Size | N\A | UInt32 | |
 | 16 | 19 | 4 | Compressed Size | N\A | UInt32 | |
 
+## Version 5
+To get the nth description, seek to (TOC_Pose + File_Off + n * 22).
+
+| Start | Stop | Size (bytes) | Name | Expected Value | Type | Notes |
+| ---:  | ---: | ---:         | :--- | :---           | :--- | :--- |
+| 0 | 3 | 4 | Name Offset | N\A | UInt32 | The offset relative to the Archive Header's 'Name Offset'. <br/>For Brevity; 'Name_RelOff'|
+always uncompressed. |
+| 4 | 7 | 4 | Data Offset | N\A | UInt32 | The offset relative to the Archive Header's 'Data Pos'. <br/>For Brevity; 'Data_RelOff' |
+| 8 | 11 | 4 | Compressed Size | N\A | UInt32 | |
+| 12 | 15 | 4 | Decompressed Size | N\A | UInt32 |
+| 16 | 19 | 4 | ??? | N\A | UInt32 | |
+| 20 | 21 | 2 | ??? | N\A | UInt16 | |
+
+
 Because the archive is flattened (all folders and files are in a single array), folders use a range to define their files and subfolders. This REQUIRES files to be read IN ORDER and remain UNSORTED to avoid invalidating the ranges.
 
 # File Name Layout
-Names begin @ 180 + Name_Off.
+Names begin @ TOC_Pose + Name_Off.
 
 You cannot directly seek to the nth name. You must read all names up to the nth name.
 
@@ -89,6 +137,11 @@ You cannot seek to a File Data entry, you must use a File's Data_RelOff value.
 | ---:  | ---: | ---:         | :--- | :---           | :--- | :--- |
 | 0 | N\A | File's Compressed Size | Data | N\A | bytes | |
 
+# Footer
 ## Alternative Sources
 [[Xentax|http://wiki.xentax.com/index.php/Dawn_Of_War_SGA]]
+
 [[CORSIX SGA v4->v5 Converter|https://www.corsix.org/content/sga4to5]]
+
+## UInt16-UInt32 Mixups
+I apparently mixed up several UInt32/UInt16 definitions. While I think I've fixed them, be aware that Offsets are usually UInt32, counts are usually UInt16, and Ranges (E.G. Folder's First-Last Subfolder) are usually UInt16. When in doubt; check the appropriate class in the SGA module.
