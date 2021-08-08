@@ -1,6 +1,6 @@
 # Layout
 * MODL
-  * MTRL
+  * MTRL (List)
     * INFO
     * VAR (List)
   * MESH
@@ -9,7 +9,7 @@
       * MESH 
         * IMDG 
           * MESH
-            * IMOD
+            * IMOD (List)
               * DATA
               * MESH
                 * TRIM
