@@ -168,7 +168,7 @@ To get the nth File, seek to (TOC_Pose + File_Off + n * 20).
 | Start | Stop | Size (bytes) | Name | Expected Value | Type | Notes |
 | ---:  | ---: | ---:         | :--- | :---           | :--- | :--- |
 | 0 | 3 | 4 | Name Offset | N\A | UInt32 | The offset relative to the Archive Header's 'Name Offset'. <br/>For Brevity; 'Name_RelOff'|
-| 4 | 7 | 4 | Compression Flag? | '0', '16', or '32' | UInt32 | All I know is that if this is '0', the file is always uncompressed. |
+| 4 | 7 | 4 | Compression Flag? | '0', '16', or '32' | UInt32 | This seems to be the  window size in KibiBytes for the ZLib compression. While '6'/'7' (See ZLib Specification 'CINFO') aren't the only ZLib window sizes available, I believe these are the only two supported by the engine. |
 | 8 | 11 | 4 | Data Offset | N\A | UInt32 |  The offset relative to the Archive Header's 'Data Pos'. <br/>For Brevity; 'Data_RelOff' |
 | 12 | 15 | 4 | Decompressed Size | N\A | UInt32 | |
 | 16 | 19 | 4 | Compressed Size | N\A | UInt32 | |
