@@ -6,11 +6,10 @@
   * MESH
     * MGRP
       * NODE
-      * MESH 
-        * MESH (List)
-          * TRIM
-            * BVOL (List)
-            * DATA
+      * MESH (List)
+        * TRIM
+          * BVOL (List)
+          * DATA
   * SKEL
     * INFO
     * BONE (List)
