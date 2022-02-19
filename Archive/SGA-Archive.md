@@ -3,10 +3,10 @@ The container for most-all Dawn Of War assets.
 
 | Sections                | Layout                                       |
 |:------------------------|:---------------------------------------------|
-| Header                  | [See Layout](#Header Layout)                 |
-| Table Of Contents (ToC) | [See Layout](#Table Of Contents Layout)      |
-| ToC Data Block          | [See Layout](#Table Of Contents Data Layout) |
-| Data Block              | [See Layout](#Data Buffer Layout)            |
+| Header                  | [See Layout](#Header-Layout)                 |
+| Table Of Contents (ToC) | [See Layout](#Table-Of-Contents-Layout)      |
+| ToC Data Block          | [See Layout](#Table-Of-Contents-Data-Layout) |
+| Data Block              | [See Layout](#Data-Buffer-Layout)            |
 
 # Header Layout
 ### Magic Word & Version
