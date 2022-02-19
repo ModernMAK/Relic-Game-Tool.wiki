@@ -1,4 +1,4 @@
-This page is for they types of Relic Chunky files. For information on the types of Relic Chunky's Chunks, see [[Relic Chunky Chunk Formats]]
+This page is for the types of Relic Chunky files. For information on the types of Relic Chunky's Chunks, see [[Relic Chunky Chunk Formats]]
 
 # [[SGB Chunky]]
 A game map file.

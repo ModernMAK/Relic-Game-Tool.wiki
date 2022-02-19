@@ -31,8 +31,10 @@ Direct Draw Surface; we use the DXT1, DXT3, DXT5.
 
 ## [[Targa (TGA)|https://en.wikipedia.org/wiki/Truevision_TGA]]
 Targa image container.
+
 ## [[AIFF-C|http://www-mmsp.ece.mcgill.ca/Documents/AudioFormats/AIFF/Docs/AIFF-C.9.26.91.pdf]]
 An old audio format from Apple, which supports decompression.
+
 ## [[AIFF|http://www-mmsp.ece.mcgill.ca/Documents/AudioFormats/AIFF/Docs/AIFF-1.3.pdf]]
 An old audio format from Apple.
 
