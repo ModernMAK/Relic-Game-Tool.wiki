@@ -1,4 +1,3 @@
-# SGA Archive
 The container for most-all Dawn Of War assets.
 
 | Sections                | Layout                                       |
