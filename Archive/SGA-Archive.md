@@ -85,7 +85,7 @@ The first 12 bytes are always laid out like this, the rest of the header is laid
 |    12 |   15 |            4 | Folder Count         | -              | UInt32 |                          |
 |    16 |   19 |            4 | File Offset          | -              | UInt32 | Relative to 'ToC Offset' |
 |    20 |   23 |            4 | File Count           | -              | UInt32 |                          |
-|    24 |   27 |            4 | Name Offset          | -              | UInt32 | Relative to 'ToC Offset' |
+|    24 |   27 |            4 | Name Buffer Offset   | -              | UInt32 | Relative to 'ToC Offset' |
 |    28 |   31 |            4 | Name Size In Bytes   | -              | UInt32 |                          |
 
 
