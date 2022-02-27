@@ -14,7 +14,7 @@ A chunk which contains a bone hierarchy.
 | Size (bytes) | Name                     | Expected Value        | Type                              |
 |-------------:|:-------------------------|:----------------------|:----------------------------------|
 |            4 | Bone Count               | -                     | Int32                             |          
-|            - | Bones                    | -                     | List\[[#Bone Data]\]              |          
+|            - | Bones                    | -                     | List\[[Bone Data](#Bone-Data)\]              |          
 
 ### Bone Data
 Represents a single bone in the hierarchy<br>
