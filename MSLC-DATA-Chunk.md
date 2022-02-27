@@ -18,13 +18,13 @@ Contains data for a single mesh.
 |            4 | Value (???)              | -                     | Int32                             |          
 |            4 | ???                      | '0'                   | Int32                             |          
 |            4 | Bone Weight Count        | -                     | Int32                             |          
-|            - | Bone Weight References   | -                     | List\[[#Bone Weight References]\] |
+|            - | Bone Weight References   | -                     | List\[[Bone Weight References](#Bone-Weight-References)\] |
 |            4 | Vertex Count             | -                     | Int32                             |          
 |            4 | Vertex Layout Code (???) | '37'&nbsp;/&nbsp;'39' | Int32                             |          
-|            - | Vertex Data              | -                     | [#Vertex Data]                    |
+|            - | Vertex Data              | -                     | (Vertex Data)(#Vertex-Data)                    |
 |            4 | ???                      | '0'                   | Int32                             |          
 |            4 | Sub Mesh Count           | -                     | Int32                             |          
-|            - | Sub Mesh Data            | -                     | List\[[#Bone Weight Data]\]       |          
+|            - | Sub Mesh Data            | -                     | List\[[Bone Weight Data](#Bone-Weight-Data)\]       |          
 |            - | Remaining Data           | -                     | List\[Byte\]                      |
 
 ### Bone Weight References
@@ -50,7 +50,7 @@ For brevity, `Vertex Count` (defined in the main layout) is labelled `Vc` in the
 |       Size (bytes) | Name         | Expected Value | Type                | Layout Code(s)        |
 |-------------------:|:-------------|:---------------|:--------------------|:----------------------|
 | 12&nbsp;\*&nbsp;Vc | Positions    | -              | Float3              | '37'&nbsp;/&nbsp;'39' |
-| 16&nbsp;\*&nbsp;Vc | Bone Weights | -              | [#Bone Weight Data] | '39'                  |
+| 16&nbsp;\*&nbsp;Vc | Bone Weights | -              | [Bone Weight Data](#Bone-Weight-Data) | '39'                  |
 | 12&nbsp;\*&nbsp;Vc | Normals      | -              | Float3              | '37'&nbsp;/&nbsp;'39' |       
 |  8&nbsp;\*&nbsp;Vc | Uvs          | -              | Float2              | '37'&nbsp;/&nbsp;'39' |         
 
