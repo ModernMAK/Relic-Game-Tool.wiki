@@ -9,7 +9,7 @@ These files use many extensions. These files are dumped from the SGA.
 An AIFF-C file, but using the relic compression format. I haven't looked at the binary of the Compression/Decompression library, so to convert the generated file to wav, the dll\decomp.exe must be run.
 
 # Chunky Format Descriptions:
-## [[WHM]]
+## [[WHM|WHM Chunky]]
 A Warhammer model file. Contains several sub meshes to represent a single model. Contains other information.
 
 ## [[RSH]]
