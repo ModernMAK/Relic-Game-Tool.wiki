@@ -5,8 +5,8 @@ A File Format for Game Assets.
 |------:|-----:|-------------:|:---------------|:---------------|:---------------|:----------------------------------------------------------------------------------------------------------------------------------------------------|
 |     0 |   11 |           12 | Magic Word     | 'Relic Chunky' | String (ascii) |                                                                                                                                                     |
 |    12 |   15 |            4 | Line End       | '\r\n\x1a\0'   | String (ascii) | Four different terminal characters.                                                                                                                 | 
-|    16 |   19 |            4 | Major Version? | '1'            | UInt32         | An assumption, have yet to check if it's always 1. It may also not be the Major Version, but it would make sense to have a version field somewhere. |
-|    20 |   23 |            4 | Minor Version? | '1'            | UInt32         | I personally don't think this is a 'Minor' Version, unless its the version of the 'WHM'/'RSH'/etc writer.                                           |
+|    16 |   19 |            4 | Version        | '1'            | UInt32         | Version for the chunky file. |
+|    20 |   23 |            4 | Platform       | '1'            | UInt32         | Other tools refer to this as platform; perhaps for console releases? 1 appears to be PC |
 
 For more information, see [Reading Chunks](#Reading-Chunks) and [[Relic Chunky Formats]].
 
